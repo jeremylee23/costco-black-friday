@@ -1418,7 +1418,7 @@ function card(it){
   else if (it.save != null) badge = `<span class="badge num">省${fmt(it.save)}</span>`;
   else badge = `<span class="badge soon">即將公布</span>`;
   const stat = st === 'ended' ? '<span class="stat">已結束</span>' : st === 'up' ? `<span class="stat up">${upText(it)}</span>` : '';
-  const photo = it.img ? `<img src="photos/${encodeURIComponent(it.no)}.jpg" alt="${esc(it.brand + ' ' + it.name)}" loading="lazy">` : '';
+  const photo = it.img ? `<img src="photos/${encodeURIComponent(it.no)}.jpg" alt="${esc(it.brand + ' ' + it.name)}" loading="lazy" onerror="this.remove()">` : '';
   let price;
   if (it.sale != null) {
     price = `<div class="price"><span class="now">${fmt(it.sale)}${it.unit ? `<small>${it.unit}</small>` : ''}</span><s>${fmt(it.orig)}</s></div>
